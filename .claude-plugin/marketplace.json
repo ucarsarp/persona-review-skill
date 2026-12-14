@@ -1,0 +1,11 @@
+{
+  "name": "persona-review-skill",
+  "owner": { "name": "ucarsarp" },
+  "plugins": [
+    {
+      "name": "persona-review",
+      "source": "./",
+      "description": "Find the 5 personas most likely to use your product, test it as each of them, and get a verified bug list."
+    }
+  ]
+}

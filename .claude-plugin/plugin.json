@@ -1,0 +1,9 @@
+{
+  "name": "persona-review",
+  "version": "2.0.0",
+  "description": "Analyses your project, works out the 5 personas most likely to use it, tests the real product as each of them, and reports verified bugs and per-persona feedback.",
+  "author": { "name": "ucarsarp" },
+  "repository": "https://github.com/ucarsarp/persona-review-skill",
+  "license": "MIT",
+  "keywords": ["qa", "testing", "personas", "user-testing", "bug-hunting", "skill"]
+}
