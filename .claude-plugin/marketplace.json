@@ -1,6 +1,9 @@
 {
   "name": "persona-review-skill",
-  "owner": { "name": "ucarsarp" },
+  "description": "Persona-based QA skill: find your product's 5 most likely users, test as them, get verified bugs.",
+  "owner": {
+    "name": "ucarsarp"
+  },
   "plugins": [
     {
       "name": "persona-review",
