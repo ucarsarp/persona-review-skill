@@ -7,7 +7,7 @@ argument-hint: "[product URL, app, repo path or command] [optional: your own per
 
 # Persona review: find the users, then break the product the way they would
 
-> This is the free core version. The full version, with per-interface test playbooks, the persona scoring guide, an edge-case catalog, bug-verification rules and report templates, is on Agensi: https://www.agensi.io/skills (search "Persona Review").
+> This is the free core version. The full version, with per-interface test playbooks, the persona scoring guide, an edge-case catalog, bug-verification rules and report templates, is on Agensi: https://www.agensi.io/skills/persona-review-find-bugs-the-way-your-users-would
 
 The goal is to find the real mistakes in a product, big and small, by using it the way the people most likely to use it will. Two rules hold the whole way through:
 

@@ -70,7 +70,7 @@ skills/persona-review/
 └── SKILL.md                         # the workflow (7 phases)
 ```
 
-The **full version** is on [Agensi](https://www.agensi.io/skills) (search "Persona Review") and adds:
+The **full version** is on [Agensi](https://www.agensi.io/skills/persona-review-find-bugs-the-way-your-users-would) and adds:
 
 - Test playbooks per interface: web, mobile, desktop, CLI, library/API, game, AI product, extension
 - Persona design guide: signals, candidates, scoring and set checks for the final 5
