@@ -7,6 +7,8 @@ argument-hint: "[product URL, app, repo path or command] [optional: your own per
 
 # Persona review: find the users, then break the product the way they would
 
+> This is the free core version. The full version, with per-interface test playbooks, the persona scoring guide, an edge-case catalog, bug-verification rules and report templates, is on Agensi: https://www.agensi.io/skills/persona-review-find-bugs-the-way-your-users-would
+
 The goal is to find the real mistakes in a product, big and small, by using it the way the people most likely to use it will. Two rules hold the whole way through:
 
 1. **Personas come from evidence about this product**, not from a generic list. Work out who actually uses it before you test anything.
@@ -18,7 +20,7 @@ Track progress with the task list, one item per phase below.
 
 Before thinking about users, understand the thing. Spend real effort here; a wrong profile gives wrong personas, and wrong personas test the wrong things.
 
-Collect evidence from whatever exists (see `references/project-analysis.md` for the full checklist and where to look per stack):
+Collect evidence from whatever exists:
 
 - **What it is:** README, landing page, app store text, `package.json` / `pyproject.toml` / `Cargo.toml` description, docs, CLI `--help`.
 - **Interface type:** web app, marketing site, mobile app, desktop app, CLI, API/SDK/library, browser extension, game, AI/chat product, data pipeline. This decides how you test (Phase 4).
@@ -31,7 +33,7 @@ Write the profile in 6–10 lines (what it is, interface, core jobs, audience si
 
 ## Phase 2: Derive the 5 personas who will use it most
 
-If the user named their own personas, use theirs (fill to 5 only if they ask). Otherwise follow `references/persona-design.md`. In short:
+If the user named their own personas, use theirs (fill to 5 only if they ask). Otherwise:
 
 1. **List 8–12 candidate user types** that the evidence supports. Each must cite a signal from Phase 1 ("pricing has a Team tier", "README shows a Docker setup", "copy says 'no coding needed'").
 2. **Score each candidate** 1–5 on:
@@ -45,7 +47,7 @@ If the user named their own personas, use theirs (fill to 5 only if they ask). O
    - spans scale (at least one small/light and one large/heavy usage),
    - includes the device/environment most users have (often a phone for consumer web),
    - includes one person who is plausibly *not* a fit, if that's a real segment, so the report can say who not to build for.
-4. **Write each persona** with the card in `templates/persona-card.md`: name and one-line identity, why they're here (job to be done), context (device, skill, time pressure, environment), the evidence they come from, what they'll do (concrete missions), their stress profile (scale, odd inputs, speed), and what "this works for me" means to them.
+4. **Write each persona** with: name and one-line identity, why they're here (job to be done), context (device, skill, time pressure, environment), the evidence they come from, what they'll do (concrete missions), their stress profile (scale, odd inputs, speed), and what "this works for me" means to them.
 
 Show the 5 persona cards and the one-line reason each was chosen. Do not wait for approval unless the user asked to approve personas first; carry on and let them correct you.
 
@@ -57,14 +59,14 @@ Plan **one deep shared pass** (setup, first-run, the hardest stress test) and th
 
 ## Phase 4: Test the real product
 
-Use the playbook for the interface type in `references/test-playbooks.md` (web, mobile, desktop, CLI, API/library, game, AI product, extension). Common rules:
+Test the way that fits the interface type (web, mobile, desktop, CLI, API/library, game, AI product, extension). Common rules:
 
 - **Use the real thing.** Live site or a local build/dev server; for libraries and CLIs, actually install and run them in a scratch folder. If nothing can run, say so and fall back to a code-reading review (clearly labelled as such in the report).
 - **Start clean.** Fresh browser storage, new account or empty config, so you see what a new user sees.
 - **Shared pass first:**
   1. First contact: landing page / README / install. Does the promise match what's there? Any stale claims, broken links, version or price mismatches?
   2. Happy path with a small, realistic input. Note what's genuinely good too.
-  3. Stress pass at the scale of the heaviest persona, with edge cases **deliberately planted** from `references/edge-case-catalog.md` (empty, huge, unicode, duplicates, invalid, boundary values, slow network, back button, double submit...). Planted cases are how you find wrong detections and missing validation. Time it.
+  3. Stress pass at the scale of the heaviest persona, with edge cases **deliberately planted** (empty, huge, unicode, duplicates, invalid, boundary values, slow network, back button, double submit...). Planted cases are how you find wrong detections and missing validation. Time it.
   4. Cross-check numbers: totals, counts, dates, units, estimates and summaries must agree with each other and with the input.
 - **Then each persona's missions**, in character: the newcomer doesn't read docs and clicks the obvious thing; the power user uses keyboard, bulk actions and exports; the mobile user is on a narrow screen with a thumb; the team user shares and collaborates; the skeptic checks claims.
 - **Keep an evidence log as you go** (exact values, screenshots, commands and their output, console errors). The report quotes it.
@@ -72,7 +74,7 @@ Use the playbook for the interface type in `references/test-playbooks.md` (web, 
 
 ## Phase 5: Verify every bug before you report it
 
-For each suspected bug, follow `references/bug-verification.md`:
+For each suspected bug:
 
 - Reproduce it a second time from a clean state with minimal steps.
 - Rule out your own mistake (wrong input, test data missing the feature, environment issue).
@@ -82,7 +84,7 @@ For each suspected bug, follow `references/bug-verification.md`:
 
 ## Phase 6: Write the report
 
-Use `templates/report.md`. Save it as `persona-review-report.md` in the project (or the folder the user picked), and give the summary in chat. Structure:
+Save it as `persona-review-report.md` in the project (or the folder the user picked), and give the summary in chat. Structure:
 
 1. **Bottom line** (2–3 sentences): who it's really for, who will love it, who will leave and why, and the single most important fix.
 2. **Product profile and personas**: the short profile and the 5 personas with why each was chosen.
