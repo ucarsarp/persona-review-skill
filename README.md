@@ -36,13 +36,13 @@ Use `./install.sh --project` to install into the current project's `.claude/skil
 
 ### Other agents
 
-The skill is plain Markdown in the [Agent Skills](https://agentskills.io) format (`SKILL.md` + references), so it works with any agent that loads skills from a folder. Copy `skills/persona-review/` into that agent's skills directory, for example:
+The skill is plain Markdown in the [Agent Skills](https://agentskills.io) format (`SKILL.md`), so it works with any agent that loads skills from a folder. Copy `skills/persona-review/` into that agent's skills directory, for example:
 
 ```bash
 ./install.sh --dir ~/.codex/skills
 ```
 
-If your agent has no skills support, paste the contents of `skills/persona-review/SKILL.md` into its instructions file (`AGENTS.md`, `.cursorrules`, etc.) and keep the `references/` folder next to it.
+If your agent has no skills support, paste the contents of `skills/persona-review/SKILL.md` into its instructions file (`AGENTS.md`, `.cursorrules`, etc.).
 
 ## Use
 
@@ -61,21 +61,23 @@ or in plain words:
 
 For the best results, give the agent a way to actually use the product: a live URL or a dev server it can start, and browser tools (built-in browser, Playwright MCP, Chrome DevTools MCP). Without a way to run it, the skill falls back to a clearly labelled code-reading review.
 
-## What's in the box
+## Free core vs full version
+
+This repo is the **free core version**: the full 7-phase workflow in one `SKILL.md`.
 
 ```
 skills/persona-review/
-├── SKILL.md                         # the workflow (7 phases)
-├── references/
-│   ├── project-analysis.md          # where to look, per stack, to profile the product
-│   ├── persona-design.md            # signals → candidates → scoring → the final 5
-│   ├── test-playbooks.md            # web, mobile, desktop, CLI, library/API, game, AI, extension
-│   ├── edge-case-catalog.md         # inputs and behaviours to plant on purpose
-│   └── bug-verification.md          # reproduce, severity, bug record format
-└── templates/
-    ├── persona-card.md
-    └── report.md
+└── SKILL.md                         # the workflow (7 phases)
 ```
+
+The **full version** is on [Agensi](https://www.agensi.io/skills) (search "Persona Review") and adds:
+
+- Test playbooks per interface: web, mobile, desktop, CLI, library/API, game, AI product, extension
+- Persona design guide: signals, candidates, scoring and set checks for the final 5
+- Project-analysis checklist per stack
+- Edge-case catalog of inputs and behaviours to plant on purpose
+- Bug-verification rules and severity guide
+- Persona card and report templates
 
 ## Safety
 
@@ -83,7 +85,7 @@ The skill tells the agent never to enter real payment details or real credential
 
 ## Contributing
 
-Issues and PRs welcome — especially new test playbooks (e.g. VR, voice apps, embedded) and domain-specific edge cases.
+Issues and PRs welcome.
 
 ## License
 
